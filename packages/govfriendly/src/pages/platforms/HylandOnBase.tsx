@@ -40,7 +40,7 @@ const content: PlatformContent = {
   seo: {
     title: 'Hyland OnBase Implementation & Migration | SYSCOM',
     description:
-      'Hyland OnBase (also On Base) implementation, integration, and migration services from SYSCOM — 40+ years of multi-vendor ECM expertise and the AnySource Migrator content-migration platform.',
+      'Hyland OnBase (also On Base) implementation, integration, and migration from SYSCOM, with 40+ years of ECM work and our AnySource Migrator platform.',
     jsonLd: JSON_LD,
   },
   eyebrow: 'Multi-Vendor ECM — 40+ years',
@@ -54,7 +54,7 @@ const content: PlatformContent = {
       "Our role on OnBase work is shaped by the customer's starting point. Some teams want help implementing or extending an existing OnBase deployment. Many more come to us when they're consolidating ECM platforms — and need to move content into OnBase or out of it to FileNet, Content Manager, SharePoint, or somewhere else — without losing metadata, security, or audit history. That migration work is where SYSCOM's depth shows up.",
     ],
     referenceLabel: 'Hyland: OnBase product overview →',
-    referenceHref: 'https://www.hyland.com/en/platform/onbase',
+    referenceHref: 'https://www.hyland.com/en/solutions/products/onbase',
   },
   howWeHelp: {
     heading: 'How SYSCOM helps with OnBase',

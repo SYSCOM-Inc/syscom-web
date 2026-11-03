@@ -38,7 +38,7 @@ const content: PlatformContent = {
   seo: {
     title: 'IBM Datacap Implementation Partner | SYSCOM',
     description:
-      'IBM Datacap implementation, custom rule design, integration with FileNet and IBM Content Manager, and support from SYSCOM — decades-long IBM partnership and 40+ years of capture experience.',
+      'IBM Datacap implementation, custom rules, and integration with FileNet and IBM Content Manager, from SYSCOM, a decades-long IBM partner in capture.',
     jsonLd: JSON_LD,
   },
   eyebrow: 'IBM Capture Partner — 40+ years',
