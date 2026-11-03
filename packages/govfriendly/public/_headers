@@ -1,5 +1,9 @@
 # Cloudflare Pages _headers — applied to every response.
 # Syntax: a URL pattern on its own line, followed by indented "Header: value" lines.
+#
+# Content-Security-Policy (site audit, 2026-11-03): where pages may load from. 'wasm-unsafe-eval' = Pagefind
+# search; cloudflareinsights = Cloudflare Web Analytics; 'unsafe-inline' styles = React style props.
+# Add any new script, font or API host here, or the browser will block it.
 
 /*
   X-Frame-Options: DENY
@@ -7,6 +11,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
 # Long-cache hashed build assets (Vite emits content-hashed filenames under /assets/).
 /assets/*

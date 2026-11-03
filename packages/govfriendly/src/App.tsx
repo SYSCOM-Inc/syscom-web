@@ -65,6 +65,7 @@ const Products = lazy(() => import('./pages/Products'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Careers = lazy(() => import('./pages/Careers'));
 const PlatformsIndex = lazy(() => import('./pages/platforms/PlatformsIndex'));
+const Privacy = lazy(() => import('./pages/Privacy'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function App() {
@@ -83,6 +84,7 @@ function App() {
               <Route path="/products" element={<Products />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/careers" element={<Careers />} />
+              <Route path="/privacy" element={<Privacy />} />
               <Route path="/platforms" element={<PlatformsIndex />} />
               <Route path="/platforms/tungsten-totalagility" element={<TungstenTotalAgility />} />
               <Route path="/platforms/tungsten-capture" element={<TungstenCapture />} />

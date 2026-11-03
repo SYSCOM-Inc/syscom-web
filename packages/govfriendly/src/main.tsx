@@ -23,6 +23,7 @@ const ROUTE_PRELOAD: Record<string, () => Promise<unknown>> = {
   '/contact':   () => import('./pages/Contact'),
   '/careers':   () => import('./pages/Careers'),
   '/platforms': () => import('./pages/platforms/PlatformsIndex'),
+  '/privacy':   () => import('./pages/Privacy'),
 };
 
 const root = document.getElementById('root')!;

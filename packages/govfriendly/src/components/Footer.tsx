@@ -127,6 +127,7 @@ export default function Footer() {
             <Link to="/about" className="hover:text-white transition-colors">About</Link>
             <Link to="/careers" className="hover:text-white transition-colors">Opportunities</Link>
             <Link to="/contact" className="hover:text-white transition-colors">Contact</Link>
+            <Link to="/privacy" className="hover:text-white transition-colors">Privacy</Link>
           </div>
         </div>
       </div>
