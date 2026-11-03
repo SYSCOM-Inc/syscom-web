@@ -10,7 +10,9 @@ import { useEffect } from 'react';
 // is the robust long-term fix (flagged in the PR as a follow-up).
 
 const SITE_URL = 'https://syscom.com';
-const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.svg`;
+// PNG, not SVG: LinkedIn, Teams, Slack and Facebook don't show SVG link previews (site audit, 2026-11-03).
+// Rendered from og-image.svg at 1200x630.
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 interface SeoProps {
   title: string;
