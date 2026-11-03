@@ -59,7 +59,8 @@ export const platforms: PlatformEntry[] = [
     name: 'IBM Content Manager (CM8)',
     vendor: 'IBM',
     blurb: 'Content repository for high-volume imaging and records, including Content Manager for iSeries.',
-    href: '/services#ecm',
+    href: '/platforms/ibm-content-manager',
+    featured: true,
   },
   {
     name: 'IBM Datacap',
@@ -79,7 +80,7 @@ export const platforms: PlatformEntry[] = [
     name: 'IBM ImagePlus',
     vendor: 'IBM',
     blurb: 'Legacy mainframe imaging — maintained and modernized by our AIS Bridge product.',
-    href: '/products#ais-bridge',
+    href: '/products/ais-bridge',
   },
   {
     name: 'IBM Content Manager OnDemand (CMOD)',

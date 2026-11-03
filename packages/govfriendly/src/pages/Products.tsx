@@ -4,18 +4,8 @@ import WorkflowAnimation from '../components/WorkflowAnimation';
 import { Replace, ShieldCheck, Brain, Zap, FileText, Plug, Sparkles } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import Seo from '../components/Seo';
+import { PRODUCT_ACCENTS, productPath } from '../data/productPages';
 
-const PRODUCT_ACCENTS: Record<string, { accent: string; badgeClass: string; label: string }> = {
-  asm: { accent: 'teal', badgeClass: 'bg-teal/10 text-teal', label: 'Flagship' },
-  'ais-bridge': { accent: 'terracotta', badgeClass: 'bg-terracotta/10 text-terracotta', label: 'Modernization' },
-  ibig: { accent: 'navy', badgeClass: 'bg-navy/10 text-navy', label: 'Next Gen' },
-  'content-services': { accent: 'sage', badgeClass: 'bg-sage/10 text-sage', label: 'Platform' },
-  'content-viewer': { accent: 'cyan', badgeClass: 'bg-cyan-50 text-cyan-700', label: 'Viewer' },
-  'ais-ee': { accent: 'violet', badgeClass: 'bg-violet-50 text-violet-700', label: 'Client' },
-  asimport: { accent: 'emerald', badgeClass: 'bg-emerald-50 text-emerald-700', label: 'Utility' },
-  ip2cm: { accent: 'sky', badgeClass: 'bg-sky-50 text-sky-700', label: 'Migration' },
-  'mvs-connect': { accent: 'slate', badgeClass: 'bg-slate-50 text-slate-700', label: 'Integration' },
-};
 
 // Alpha-Z (code name) — SYSCOM's in-development mainframe AI platform. Kept
 // govfriendly-only and hand-coded (not in shared product data), but laid out
@@ -191,6 +181,9 @@ export default function Products() {
                 <p className="mt-4 text-slate max-w-3xl mx-auto leading-relaxed">
                   {product.description}
                 </p>
+                <Link to={productPath(product.id)} className="mt-4 inline-block text-teal font-semibold hover:underline">
+                  More about {product.name} &rarr;
+                </Link>
               </div>
 
               {/* Workflow Animation */}

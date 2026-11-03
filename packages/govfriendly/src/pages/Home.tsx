@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState } from 'react';
+import { productPath } from '../data/productPages';
 import { Link } from 'react-router-dom';
 import { Sparkles } from 'lucide-react';
 import { company, services, products, verticals } from '@shared/data/company';
@@ -251,7 +252,7 @@ export default function Home() {
               const card = (
                 <Link
                   key={product.id}
-                  to={`/products#${product.id}`}
+                  to={productPath(product.id)}
                   className={`group block bg-white border ${
                     product.flagship ? 'border-teal/40 ring-1 ring-teal/20' : 'border-warm-border'
                   } rounded-warm p-6 transition-all hover:shadow-md`}

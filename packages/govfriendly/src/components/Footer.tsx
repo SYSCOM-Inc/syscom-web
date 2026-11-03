@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { productPath } from '../data/productPages';
 import { Linkedin } from 'lucide-react';
 import { company, services, products } from '@shared/data/company';
 import logoDark from '../assets/syscom-logo-dark.webp';
@@ -70,7 +71,7 @@ export default function Footer() {
               {products.filter((p) => p.category === 'flagship' || p.category === 'core').map((p) => (
                 <li key={p.id}>
                   <Link
-                    to={`/products#${p.id}`}
+                    to={productPath(p.id)}
                     className="text-sm text-white/70 hover:text-white transition-colors"
                   >
                     {p.name}
