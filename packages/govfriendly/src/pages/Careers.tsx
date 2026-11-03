@@ -299,7 +299,7 @@ export default function Careers() {
               Send Your Resume
             </a>
           </div>
-          <p className="mt-6 text-xs text-white/40">
+          <p className="mt-6 text-xs text-white/70">
             SYSCOM, Inc. is an Equal Opportunity Employer.
           </p>
         </div>
