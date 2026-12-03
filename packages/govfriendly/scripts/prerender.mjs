@@ -168,6 +168,21 @@ try {
         }
         for (const n of before) n.parentNode.insertBefore(document.createComment(' '), n.nextSibling);
       });
+      // Mark the <Suspense> boundary in App.tsx (the only child of <main>) the way React's server renderer does:
+      // <!--$--> ... <!--/$-->. A browser snapshot has no such markers, so hydrateRoot looked for the boundary,
+      // found the page's first <div> instead and threw #418 four times then #423 on every page, throwing away the
+      // prerendered HTML and drawing everything again (checked 2026-12-03 on the Cloudflare preview: with the
+      // markers, no errors on /, /about, /products, /products/anysource-migrator, /contact, /careers,
+      // /platforms/tungsten-capture). Keep in step with App.tsx: if <main> stops wrapping exactly one
+      // <Suspense>, change this.
+      const marked = await page.evaluate(() => {
+        const main = document.getElementById('main-content');
+        if (!main) return false;
+        main.insertBefore(document.createComment('$'), main.firstChild);
+        main.appendChild(document.createComment('/$'));
+        return true;
+      });
+      if (!marked) { console.warn(`[prerender] no #main-content on ${route}: Suspense markers not added`); warnings++; }
       let html = '<!doctype html>\n' + await page.evaluate(() => document.documentElement.outerHTML);
       if (lazyChunks.length) {
         const existingPreloads = new Set([...html.matchAll(/rel="modulepreload"[^>]*href="([^"]+)"/g)].map((m) => m[1]));
