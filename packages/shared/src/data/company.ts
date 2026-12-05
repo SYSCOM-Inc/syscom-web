@@ -616,12 +616,6 @@ export const aiCapabilities = [
     icon: "brain",
   },
   {
-    title: "SecureCapture Gateway",
-    description:
-      "Built for government environments, designed to NIST 800-53, CJIS and IRS Pub 1075 requirements.",
-    icon: "shield",
-  },
-  {
     title: "Intelligent Migration",
     description:
       "ASM 2.0: AI auto-mapping + predictive anomaly detection.",
