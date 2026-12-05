@@ -47,6 +47,11 @@ export interface PlatformContent {
     heading: string;
     body: string;
   };
+  /**
+   * Draft page waiting on content from a person (e.g. Mark's examples). Shows a visible box listing what is
+   * still needed and keeps the page out of search results. Remove it when the content is in.
+   */
+  draft?: { waitingOn: string; needed: string[] };
 }
 
 export default function PlatformPage({ content }: { content: PlatformContent }) {
@@ -57,7 +62,21 @@ export default function PlatformPage({ content }: { content: PlatformContent }) 
         description={content.seo.description}
         path={content.path}
         jsonLd={content.seo.jsonLd}
+        noindex={!!content.draft}
       />
+
+      {content.draft && (
+        <section className="bg-amber-50 border-y-2 border-amber-400 py-4" aria-label="Draft notice">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-amber-900">
+            <p className="font-semibold">Draft: waiting on {content.draft.waitingOn}. Not ready to publish.</p>
+            <ul className="mt-2 list-disc pl-5 space-y-1">
+              {content.draft.needed.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Hero */}
       <section className="bg-gradient-to-b from-warm-cream to-warm-bg py-16 sm:py-24" aria-label="Introduction">
@@ -143,6 +162,11 @@ export default function PlatformPage({ content }: { content: PlatformContent }) 
             {content.useCases.heading}
           </h2>
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto">
+            {content.useCases.items.length === 0 && (
+              <div className="sm:col-span-2 rounded-warm border-2 border-dashed border-amber-400 p-8 text-center text-sm text-amber-900">
+                Example to come{content.draft ? ` from ${content.draft.waitingOn}` : ''}: the kind of work, its size and the result (no client names).
+              </div>
+            )}
             {content.useCases.items.map((item) => (
               <div key={item.title} className="flex items-start gap-3 rounded-warm border border-warm-border p-5">
                 <span className="text-teal mt-0.5 shrink-0" aria-hidden="true">
