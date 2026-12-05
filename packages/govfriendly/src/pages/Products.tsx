@@ -46,7 +46,7 @@ const ALPHA_Z_FEATURES = [
   {
     title: 'Cloud or air-gapped',
     description:
-      'Anthropic Claude in the cloud for standard engagements; on-premise local LLMs for FedRAMP, CMMC, ITAR, and HIPAA environments.',
+      'Anthropic Claude in the cloud for standard engagements; on-premises local models where data can't leave your network, such as FedRAMP, CMMC, ITAR or HIPAA environments.',
   },
   {
     title: 'Proven at scale',

@@ -618,7 +618,7 @@ export const aiCapabilities = [
   {
     title: "SecureCapture Gateway",
     description:
-      "FedRAMP-aligned. NIST 800-53, CJIS, IRS Pub 1075 built-in.",
+      "Built for government environments, designed to NIST 800-53, CJIS and IRS Pub 1075 requirements.",
     icon: "shield",
   },
   {
@@ -639,7 +639,7 @@ export const verticals = [
     name: "Government",
     subtitle: "Federal & State",
     description:
-      "Document processing, records management, and compliance solutions for agencies handling millions of citizen documents. NIST 800-53, CJIS, IRS Pub 1075 compliance.",
+      "Document processing, records management, and compliance solutions for agencies handling millions of citizen documents, built to NIST 800-53, CJIS and IRS Pub 1075 requirements.",
     icon: "landmark",
   },
   {
@@ -667,7 +667,7 @@ export const verticals = [
     name: "Healthcare",
     subtitle: "Payers & Providers",
     description:
-      "Claims processing, adjudication workflows, and document management for healthcare payers managing complex member records. HIPAA compliance.",
+      "Claims processing, adjudication workflows, and document management for healthcare payers managing complex member records under HIPAA.",
     icon: "stethoscope",
   },
   {
