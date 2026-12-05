@@ -37,6 +37,18 @@ const HINTS = {
   '/careers': { changefreq: 'monthly', priority: '0.6' },
 };
 
+// Draft pages waiting on Mark's content (they show a draft box and carry noindex). Keep them out of the sitemap;
+// take each one out of this list when its draft box comes out.
+const DRAFT_ROUTES = new Set([
+  '/services/ai-document-processing',
+  '/services/managed-services',
+  '/services/staffing',
+  '/services/custom-applications',
+  '/industries/government',
+  '/industries/financial-services',
+  '/platforms/ibm-imageplus',
+]);
+
 const app = fs.readFileSync(appPath, 'utf8');
 
 // component name -> imported module path, e.g. Home -> ./pages/Home
@@ -54,6 +66,7 @@ const routes = [];
 for (const m of app.matchAll(/<Route\s+path=["']([^"']+)["'][^>]*element=\{<(\w+)/g)) {
   const [, routePath, component] = m;
   if (routePath === '*' || routePath.includes(':')) continue; // skip 404 + dynamic
+  if (DRAFT_ROUTES.has(routePath)) continue; // drafts are noindex
   routes.push({ routePath, component });
 }
 

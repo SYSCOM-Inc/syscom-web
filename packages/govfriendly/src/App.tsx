@@ -56,6 +56,15 @@ import IbmBaw from './pages/platforms/IbmBaw';
 import IbmDatacap from './pages/platforms/IbmDatacap';
 import HylandOnBase from './pages/platforms/HylandOnBase';
 import IbmContentManager from './pages/platforms/IbmContentManager';
+// Service, industry and ImagePlus pages: DRAFTS waiting on Mark (each shows a draft box and is noindex). Eager
+// for the same reason as the platform pages.
+import IbmImagePlus from './pages/platforms/IbmImagePlus';
+import AiDocumentProcessing from './pages/services/AiDocumentProcessing';
+import ManagedServices from './pages/services/ManagedServices';
+import Staffing from './pages/services/Staffing';
+import CustomApplications from './pages/services/CustomApplications';
+import Government from './pages/industries/Government';
+import FinancialServices from './pages/industries/FinancialServices';
 // Product pages are eager for the same reason as the platform pages: they are direct-land search pages.
 import ProductPage from './components/ProductPage';
 // The remaining pages are eager too (site audit, 2026-12-06): on the live site /services, /products and /contact
@@ -84,6 +93,12 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/services" element={<Services />} />
+              <Route path="/services/ai-document-processing" element={<AiDocumentProcessing />} />
+              <Route path="/services/managed-services" element={<ManagedServices />} />
+              <Route path="/services/staffing" element={<Staffing />} />
+              <Route path="/services/custom-applications" element={<CustomApplications />} />
+              <Route path="/industries/government" element={<Government />} />
+              <Route path="/industries/financial-services" element={<FinancialServices />} />
               <Route path="/products" element={<Products />} />
               <Route path="/products/anysource-migrator" element={<ProductPage id="asm" />} />
               <Route path="/products/ais-bridge" element={<ProductPage id="ais-bridge" />} />
@@ -105,6 +120,7 @@ function App() {
               <Route path="/platforms/ibm-datacap" element={<IbmDatacap />} />
               <Route path="/platforms/hyland-onbase" element={<HylandOnBase />} />
               <Route path="/platforms/ibm-content-manager" element={<IbmContentManager />} />
+              <Route path="/platforms/ibm-imageplus" element={<IbmImagePlus />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
