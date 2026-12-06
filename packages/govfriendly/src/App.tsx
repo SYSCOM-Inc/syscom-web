@@ -48,10 +48,6 @@ function ScrollManager() {
 // post-gzip). Acceptable since platform pages are the highest-value
 // direct-land SEO surface and need predictable CWV.
 //
-// About / Services / Products / Contact / Careers / PlatformsIndex stay lazy.
-// They are mostly navigated to in-app rather than landed on from search, so
-// occasional hydration flicker on direct-land is a lower-priority issue we
-// can revisit if it shows up in real-user metrics.
 import Home from './pages/Home';
 import TungstenTotalAgility from './pages/platforms/TungstenTotalAgility';
 import TungstenCapture from './pages/platforms/TungstenCapture';
@@ -62,13 +58,17 @@ import HylandOnBase from './pages/platforms/HylandOnBase';
 import IbmContentManager from './pages/platforms/IbmContentManager';
 // Product pages are eager for the same reason as the platform pages: they are direct-land search pages.
 import ProductPage from './components/ProductPage';
-const About = lazy(() => import('./pages/About'));
-const Services = lazy(() => import('./pages/Services'));
-const Products = lazy(() => import('./pages/Products'));
-const Contact = lazy(() => import('./pages/Contact'));
-const Careers = lazy(() => import('./pages/Careers'));
-const PlatformsIndex = lazy(() => import('./pages/platforms/PlatformsIndex'));
-const Privacy = lazy(() => import('./pages/Privacy'));
+// The remaining pages are eager too (site audit, 2026-12-06): on the live site /services, /products and /contact
+// still showed the footer shift (CLS 0.32, the whole of their low Lighthouse scores) while the eager platform pages
+// showed 0.02. Their chunks were 3-5 KB each, so the bundle cost is small. Only the 404 page stays lazy; it has no
+// prerendered HTML to protect.
+import About from './pages/About';
+import Services from './pages/Services';
+import Products from './pages/Products';
+import Contact from './pages/Contact';
+import Careers from './pages/Careers';
+import PlatformsIndex from './pages/platforms/PlatformsIndex';
+import Privacy from './pages/Privacy';
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function App() {

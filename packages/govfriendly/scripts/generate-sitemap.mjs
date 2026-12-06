@@ -44,6 +44,10 @@ const importMap = {};
 for (const m of app.matchAll(/const\s+(\w+)\s*=\s*lazy\(\(\)\s*=>\s*import\(['"]([^'"]+)['"]\)\)/g)) {
   importMap[m[1]] = m[2];
 }
+// Eager page imports too (most pages are eager since 2026-12-06), e.g. import About from './pages/About'
+for (const m of app.matchAll(/^import\s+(\w+)\s+from\s+['"](\.\/pages\/[^'"]+)['"]/gm)) {
+  importMap[m[1]] = m[2];
+}
 
 // route path -> component name, from <Route path="..." element={<Name .../>} />
 const routes = [];
