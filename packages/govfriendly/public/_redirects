@@ -12,6 +12,116 @@
 #
 # Add real redirect rules above this line as the site evolves.
 
+# Old syscom.com addresses (the WordPress site before June 2026) that people and search engines still ask for.
+# Cloudflare Web Analytics, 2026-09-08 to 2026-12-06: about 2,080 visits (17%) started on an address that
+# answered 404. Each goes to the page that now covers it. Both spellings, with and without the trailing slash.
+# Deeper old addresses under these (e.g. /artificial-intelligence/<product>/) go to the same place.
+/about-us /about 301
+/about-us/ /about 301
+/who-we-are /about 301
+/who-we-are/ /about 301
+/executives /about 301
+/executives/ /about 301
+/what-we-do /about 301
+/what-we-do/ /about 301
+/industry-experience /about 301
+/industry-experience/ /about 301
+/how-we-do-it /about 301
+/how-we-do-it/ /about 301
+/centers-of-excellence /about 301
+/centers-of-excellence/ /about 301
+/contact-us /contact 301
+/contact-us/ /contact 301
+/location-directions /contact 301
+/location-directions/ /contact 301
+/support-center /contact 301
+/support-center/ /contact 301
+/contact-us/support-center /contact 301
+/contact-us/support-center/ /contact 301
+/career-opportunities /careers 301
+/career-opportunities/ /careers 301
+/contract-staffing-services /services#staffing 301
+/contract-staffing-services/ /services#staffing 301
+/staffing-workforce-augmentation /services#staffing 301
+/staffing-workforce-augmentation/ /services#staffing 301
+/migration /services#migration 301
+/migration/ /services#migration 301
+/coexistence-migration /services#migration 301
+/coexistence-migration/ /services#migration 301
+/content-management /services#ecm 301
+/content-management/ /services#ecm 301
+/enterprise-content-management /services#ecm 301
+/enterprise-content-management/ /services#ecm 301
+/business-process-automation /services#bpa 301
+/business-process-automation/ /services#bpa 301
+/business-process-management /services#bpa 301
+/business-process-management/ /services#bpa 301
+/robotic-process-automation /services#bpa 301
+/robotic-process-automation/ /services#bpa 301
+/operational-decision-management /services#bpa 301
+/operational-decision-management/ /services#bpa 301
+/baw-case-bpm /services#bpa 301
+/baw-case-bpm/ /services#bpa 301
+/enterprise-capture /services#capture 301
+/enterprise-capture/ /services#capture 301
+/artificial-intelligence /services#ai 301
+/artificial-intelligence/ /services#ai 301
+/artificial-intelligence-2 /services#ai 301
+/artificial-intelligence-2/ /services#ai 301
+/artificial-intelligence-3 /services#ai 301
+/artificial-intelligence-3/ /services#ai 301
+/artificial-intelligence-4 /services#ai 301
+/artificial-intelligence-4/ /services#ai 301
+/consulting-services /services 301
+/consulting-services/ /services 301
+/cybersecurity /services 301
+/cybersecurity/ /services 301
+/content-services /products/content-services 301
+/content-services/ /products/content-services 301
+/syscom-content-services /products/content-services 301
+/syscom-content-services/ /products/content-services 301
+/content-services/content-management /products/content-services 301
+/content-services/content-management/ /products/content-services 301
+/business-intelligence /products/content-services 301
+/business-intelligence/ /products/content-services 301
+/business-intelligence-2 /products/content-services 301
+/business-intelligence-2/ /products/content-services 301
+/ip2cm /products/ip2cm 301
+/ip2cm/ /products/ip2cm 301
+/content-services/ip2cm /products/ip2cm 301
+/content-services/ip2cm/ /products/ip2cm 301
+/syscom-software-2/ip2cm /products/ip2cm 301
+/syscom-software-2/ip2cm/ /products/ip2cm 301
+/asimport /products/asimport 301
+/asimport/ /products/asimport 301
+/syscom-software-2/asimport /products/asimport 301
+/syscom-software-2/asimport/ /products/asimport 301
+/asm /products/anysource-migrator 301
+/asm/ /products/anysource-migrator 301
+/asm-2 /products/anysource-migrator 301
+/asm-2/ /products/anysource-migrator 301
+/syscom-software/asm /products/anysource-migrator 301
+/syscom-software/asm/ /products/anysource-migrator 301
+/syscom-software-2/asm /products/anysource-migrator 301
+/syscom-software-2/asm/ /products/anysource-migrator 301
+/ais-bridge /products/ais-bridge 301
+/ais-bridge/ /products/ais-bridge 301
+/mvs-connect /products/mvs-connect 301
+/mvs-connect/ /products/mvs-connect 301
+/syscom-software/mvs-connect /products/mvs-connect 301
+/syscom-software/mvs-connect/ /products/mvs-connect 301
+/syscom-software /products 301
+/syscom-software/ /products 301
+/syscom-software-2 /products 301
+/syscom-software-2/ /products 301
+/artificial-intelligence/* /services#ai 301
+/artificial-intelligence-2/* /services#ai 301
+/syscom-software/* /products 301
+/syscom-software-2/* /products 301
+/content-services/* /products/content-services 301
+/business-process-automation/* /services#bpa 301
+/contact-us/* /contact 301
+
 # No SPA wildcard fallback rule. Each route is prerendered to its own
 # dist/<route>/index.html (see scripts/prerender.mjs) and served as a real
 # 200 file. Unknown routes hit dist/404.html, which Cloudflare Pages serves

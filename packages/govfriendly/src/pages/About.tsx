@@ -9,7 +9,7 @@ export default function About() {
     <div>
       <Seo
         title="About SYSCOM | ECM Implementation Partner Since 1982"
-        description="Founded in 1982 in Baltimore, SYSCOM builds and owns its IP across ECM, capture, and automation — partnering with IBM and Tungsten Automation (formerly Kofax) for 40+ years."
+        description="Founded in 1982 in Baltimore, SYSCOM builds its own ECM, capture, and automation software and partners with IBM and Tungsten Automation (formerly Kofax)."
         path="/about"
       />
       {/* Hero */}

@@ -18,7 +18,7 @@ export default function PlatformsIndex() {
     <div>
       <Seo
         title="Platforms We Implement & Support | SYSCOM"
-        description="SYSCOM implements and supports Tungsten TotalAgility, Kofax Capture, IBM FileNet, IBM Content Manager, Datacap, BAW, Hyland OnBase, and more — 40+ years of ECM and automation expertise."
+        description="SYSCOM implements and supports Tungsten TotalAgility, Kofax Capture, IBM FileNet, Content Manager, Datacap, BAW, and Hyland OnBase."
         path="/platforms"
         jsonLd={JSON_LD}
       />

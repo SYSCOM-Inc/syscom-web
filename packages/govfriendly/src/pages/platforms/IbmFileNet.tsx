@@ -39,7 +39,7 @@ const content: PlatformContent = {
   seo: {
     title: 'IBM FileNet Implementation Partner | SYSCOM',
     description:
-      'IBM FileNet P8 (also File Net) implementation, federation, migration, and support from SYSCOM — decades-long IBM ECM partnership, 40+ years of enterprise content experience.',
+      'IBM FileNet P8 (also File Net) implementation, federation, migration, and support from SYSCOM, a decades-long IBM ECM partner.',
     jsonLd: JSON_LD,
   },
   eyebrow: 'IBM ECM Partner — 40+ years',

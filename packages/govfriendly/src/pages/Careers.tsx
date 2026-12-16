@@ -33,7 +33,7 @@ export default function Careers() {
     <div>
       <Seo
         title="Careers & Contract Opportunities | SYSCOM, Baltimore MD"
-        description="Explore careers and contract opportunities at SYSCOM — enterprise content management, automation, and AI roles in Baltimore. Openings vary; see current listings."
+        description="Careers and contract opportunities at SYSCOM: enterprise content management, automation, and AI roles in Baltimore. Openings vary; see current listings."
         path="/careers"
       />
       {/* Hero */}
@@ -299,7 +299,7 @@ export default function Careers() {
               Send Your Resume
             </a>
           </div>
-          <p className="mt-6 text-xs text-white/40">
+          <p className="mt-6 text-xs text-white/70">
             SYSCOM, Inc. is an Equal Opportunity Employer.
           </p>
         </div>

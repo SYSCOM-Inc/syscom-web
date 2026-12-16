@@ -35,9 +35,9 @@ const JSON_LD = [
 const content: PlatformContent = {
   path: '/platforms/ibm-baw',
   seo: {
-    title: 'IBM BAW (Business Automation Workflow) Implementation | SYSCOM',
+    title: 'IBM Business Automation Workflow (BAW) Partner | SYSCOM',
     description:
-      'IBM Business Automation Workflow (BAW) implementation, case management, and migration from older IBM BPM / Case Manager — decades-long IBM partnership and 40+ years of automation experience.',
+      'IBM Business Automation Workflow (BAW) implementation, case management, and migration from IBM BPM and Case Manager, from a decades-long IBM partner.',
     jsonLd: JSON_LD,
   },
   eyebrow: 'IBM Automation Partner — 40+ years',

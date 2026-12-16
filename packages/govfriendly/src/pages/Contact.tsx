@@ -24,23 +24,54 @@ const CONTACT_JSON_LD = {
 };
 
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+  // 'sent': delivered by /api/contact. 'email-app': the visitor's email app was opened instead, used only
+  // when the server can't send (not set up yet, or failing). Site audit 2026-11-03: the form used to open
+  // mailto: and say "Message Sent" even when no email app was set up and nothing went anywhere.
+  const [submitted, setSubmitted] = useState<'sent' | 'email-app' | null>(null);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const name = formData.get('name') as string;
-    const email = formData.get('email') as string;
-    const org = formData.get('company') as string;
-    const phone = formData.get('phone') as string;
-    const service = formData.get('service') as string;
-    const message = formData.get('message') as string;
-    const subject = encodeURIComponent(`Website Inquiry${service ? ` — ${service}` : ''}`);
+  const openEmailApp = (f: Record<string, string>) => {
+    const subject = encodeURIComponent(`Website Inquiry${f.service ? ` — ${f.service}` : ''}`);
     const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nOrganization: ${org}\nPhone: ${phone}\n\n${message}`
+      `Name: ${f.name}\nEmail: ${f.email}\nOrganization: ${f.company}\nPhone: ${f.phone}\n\n${f.message}`
     );
     window.open(`mailto:${company.email}?subject=${subject}&body=${body}`, '_self');
-    setSubmitted(true);
+    setSubmitted('email-app');
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const f: Record<string, string> = {};
+    for (const key of ['name', 'email', 'company', 'phone', 'service', 'message', 'website']) {
+      f[key] = String(formData.get(key) ?? '').trim();
+    }
+    if (!f.name || !f.email || !f.message) {
+      setError('Please fill in your name, email and message.');
+      return;
+    }
+    setError('');
+    setSending(true);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(f),
+      });
+      if (res.ok) {
+        setSubmitted('sent');
+      } else if (res.status === 400) {
+        const data = await res.json().catch(() => ({}));
+        setError((data as { error?: string }).error || 'Please check the form and try again.');
+      } else {
+        openEmailApp(f);
+      }
+    } catch {
+      openEmailApp(f);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -89,10 +120,12 @@ export default function Contact() {
                     <CheckCircle2 className="w-8 h-8" strokeWidth={1.75} />
                   </span>
                   <h3 className="mt-3 font-heading font-semibold text-xl text-navy">
-                    Message Sent
+                    {submitted === 'sent' ? 'Message Sent' : 'Almost done'}
                   </h3>
                   <p className="mt-2 text-slate">
-                    Thank you for reaching out. Our team will respond within one business day.
+                    {submitted === 'sent'
+                      ? 'Thank you for reaching out. Our team will respond within one business day.'
+                      : `Your email app should have opened with your message ready to send. If it didn't, email us at ${company.email}.`}
                   </p>
                 </div>
               ) : (
@@ -215,9 +248,21 @@ export default function Contact() {
                     />
                   </div>
 
+                  {/* Hidden from people; form-filling bots fill it in and get ignored. */}
+                  <div className="absolute -left-[9999px] w-px h-px overflow-hidden" aria-hidden="true">
+                    <label htmlFor="contact-website">Leave this empty</label>
+                    <input id="contact-website" type="text" name="website" tabIndex={-1} autoComplete="off" />
+                  </div>
+
+                  {error && (
+                    <p className="text-sm text-terracotta" role="alert">
+                      {error}
+                    </p>
+                  )}
+
                   <div>
-                    <button type="submit" className="btn-primary">
-                      Send Message
+                    <button type="submit" className="btn-primary" disabled={sending}>
+                      {sending ? 'Sending…' : 'Send Message'}
                     </button>
                   </div>
 

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { productPath } from '../data/productPages';
 import { Linkedin } from 'lucide-react';
 import { company, services, products } from '@shared/data/company';
 import logoDark from '../assets/syscom-logo-dark.webp';
@@ -23,7 +24,7 @@ export default function Footer() {
             <p className="mt-3 text-sm text-white/70 leading-relaxed">
               {company.tagline}
             </p>
-            <p className="mt-4 text-sm text-white/50">
+            <p className="mt-4 text-sm text-white/70">
               {company.address.street}<br />
               {company.address.city}, {company.address.state} {company.address.zip}
             </p>
@@ -70,7 +71,7 @@ export default function Footer() {
               {products.filter((p) => p.category === 'flagship' || p.category === 'core').map((p) => (
                 <li key={p.id}>
                   <Link
-                    to={`/products#${p.id}`}
+                    to={productPath(p.id)}
                     className="text-sm text-white/70 hover:text-white transition-colors"
                   >
                     {p.name}
@@ -120,13 +121,14 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/40">
+          <p className="text-xs text-white/70">
             &copy; {new Date().getFullYear()} SYSCOM, Inc. All rights reserved.
           </p>
-          <div className="flex gap-6 text-xs text-white/40">
-            <Link to="/about" className="hover:text-white/70 transition-colors">About</Link>
-            <Link to="/careers" className="hover:text-white/70 transition-colors">Opportunities</Link>
-            <Link to="/contact" className="hover:text-white/70 transition-colors">Contact</Link>
+          <div className="flex gap-6 text-xs text-white/70">
+            <Link to="/about" className="hover:text-white transition-colors">About</Link>
+            <Link to="/careers" className="hover:text-white transition-colors">Opportunities</Link>
+            <Link to="/contact" className="hover:text-white transition-colors">Contact</Link>
+            <Link to="/privacy" className="hover:text-white transition-colors">Privacy</Link>
           </div>
         </div>
       </div>

@@ -48,10 +48,6 @@ function ScrollManager() {
 // post-gzip). Acceptable since platform pages are the highest-value
 // direct-land SEO surface and need predictable CWV.
 //
-// About / Services / Products / Contact / Careers / PlatformsIndex stay lazy.
-// They are mostly navigated to in-app rather than landed on from search, so
-// occasional hydration flicker on direct-land is a lower-priority issue we
-// can revisit if it shows up in real-user metrics.
 import Home from './pages/Home';
 import TungstenTotalAgility from './pages/platforms/TungstenTotalAgility';
 import TungstenCapture from './pages/platforms/TungstenCapture';
@@ -59,12 +55,20 @@ import IbmFileNet from './pages/platforms/IbmFileNet';
 import IbmBaw from './pages/platforms/IbmBaw';
 import IbmDatacap from './pages/platforms/IbmDatacap';
 import HylandOnBase from './pages/platforms/HylandOnBase';
-const About = lazy(() => import('./pages/About'));
-const Services = lazy(() => import('./pages/Services'));
-const Products = lazy(() => import('./pages/Products'));
-const Contact = lazy(() => import('./pages/Contact'));
-const Careers = lazy(() => import('./pages/Careers'));
-const PlatformsIndex = lazy(() => import('./pages/platforms/PlatformsIndex'));
+import IbmContentManager from './pages/platforms/IbmContentManager';
+// Product pages are eager for the same reason as the platform pages: they are direct-land search pages.
+import ProductPage from './components/ProductPage';
+// The remaining pages are eager too (site audit, 2026-12-06): on the live site /services, /products and /contact
+// still showed the footer shift (CLS 0.32, the whole of their low Lighthouse scores) while the eager platform pages
+// showed 0.02. Their chunks were 3-5 KB each, so the bundle cost is small. Only the 404 page stays lazy; it has no
+// prerendered HTML to protect.
+import About from './pages/About';
+import Services from './pages/Services';
+import Products from './pages/Products';
+import Contact from './pages/Contact';
+import Careers from './pages/Careers';
+import PlatformsIndex from './pages/platforms/PlatformsIndex';
+import Privacy from './pages/Privacy';
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function App() {
@@ -81,8 +85,18 @@ function App() {
               <Route path="/about" element={<About />} />
               <Route path="/services" element={<Services />} />
               <Route path="/products" element={<Products />} />
+              <Route path="/products/anysource-migrator" element={<ProductPage id="asm" />} />
+              <Route path="/products/ais-bridge" element={<ProductPage id="ais-bridge" />} />
+              <Route path="/products/ibig" element={<ProductPage id="ibig" />} />
+              <Route path="/products/content-services" element={<ProductPage id="content-services" />} />
+              <Route path="/products/content-viewer" element={<ProductPage id="content-viewer" />} />
+              <Route path="/products/ais-ee" element={<ProductPage id="ais-ee" />} />
+              <Route path="/products/asimport" element={<ProductPage id="asimport" />} />
+              <Route path="/products/ip2cm" element={<ProductPage id="ip2cm" />} />
+              <Route path="/products/mvs-connect" element={<ProductPage id="mvs-connect" />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/careers" element={<Careers />} />
+              <Route path="/privacy" element={<Privacy />} />
               <Route path="/platforms" element={<PlatformsIndex />} />
               <Route path="/platforms/tungsten-totalagility" element={<TungstenTotalAgility />} />
               <Route path="/platforms/tungsten-capture" element={<TungstenCapture />} />
@@ -90,6 +104,7 @@ function App() {
               <Route path="/platforms/ibm-baw" element={<IbmBaw />} />
               <Route path="/platforms/ibm-datacap" element={<IbmDatacap />} />
               <Route path="/platforms/hyland-onbase" element={<HylandOnBase />} />
+              <Route path="/platforms/ibm-content-manager" element={<IbmContentManager />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

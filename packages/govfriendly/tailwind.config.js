@@ -3,6 +3,8 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      // Text colors darkened (gold on navy lightened) just enough for WCAG AA 4.5:1 on the backgrounds they sit on
+      // (site audit, 2026-11-03: Lighthouse color-contrast failures on every page; government clients expect 508/WCAG).
       colors: {
         warm: {
           bg: '#FAFAF7',
@@ -13,15 +15,15 @@ export default {
         },
         navy: '#1E3A5F',
         'navy-dark': '#152D4A',
-        teal: '#2E7D6F',
+        teal: '#2C786B',
         'teal-light': '#369284',
-        terracotta: '#B85C38',
-        gold: '#C4973B',
-        sage: '#7A9E7E',
+        terracotta: '#A75433',
+        gold: '#C89E49',
+        sage: '#58725B',
         slate: '#4A5568',
-        'warm-brown': '#8B7355',
+        'warm-brown': '#7E694D',
         text: '#2D3748',
-        muted: '#718096',
+        muted: '#606D7F',
       },
       fontFamily: {
         heading: ['"Source Sans 3"', 'system-ui', 'sans-serif'],

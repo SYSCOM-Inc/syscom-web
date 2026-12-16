@@ -47,7 +47,7 @@ const content: PlatformContent = {
   seo: {
     title: 'Tungsten & Kofax Capture Implementation Partner | SYSCOM',
     description:
-      'Tungsten Capture (formerly Kofax Capture) implementation, modernization, and support from SYSCOM — Silver-level Tungsten Automation partner with 30+ years of Kofax/Tungsten experience.',
+      'Tungsten Capture (formerly Kofax Capture) implementation, modernization, and support from SYSCOM, a Silver-level Tungsten Automation partner.',
     jsonLd: JSON_LD,
   },
   eyebrow: 'Silver Tungsten Automation (Kofax) Partner',
@@ -61,7 +61,7 @@ const content: PlatformContent = {
       'It is a different product from Tungsten TotalAgility — TotalAgility is the low-code intelligent automation and workflow platform. Capture is the high-throughput scan/classify/release engine. Many customers run both, and Tungsten provides a migration path from Capture toward TotalAgility where it fits. SYSCOM supports both lines and helps customers pick which lives where in their stack.',
     ],
     referenceLabel: 'Tungsten Automation: Capture product overview →',
-    referenceHref: 'https://www.tungstenautomation.com/products/kofax-capture',
+    referenceHref: 'https://www.tungstenautomation.com/products/capture',
   },
   howWeHelp: {
     heading: 'How SYSCOM helps with Tungsten Capture',

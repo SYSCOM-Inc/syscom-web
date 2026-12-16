@@ -1,35 +1,8 @@
 import { useState, useCallback, useRef } from 'react';
 import type { ChatMessage } from '../types';
 
-const SYSCOM_KNOWLEDGE = `You are the SYSCOM AI Assistant embedded on syscom.com. You represent SYSCOM, Inc., an enterprise content management company based in Baltimore, MD (Inner Harbor Center, 400 East Pratt Street, Suite 600, 21202). Phone: (410) 539-3737 (press 4 for Technical Support). Email: sales@syscom.com. Support: supportcenter@syscom.com.
-
-COMPANY OVERVIEW:
-- Founded 1982, 40+ years of enterprise IT solutions
-- Specializes in Enterprise Content Management (ECM), Business Process Automation, Enterprise Capture, Content Migration, AI & Intelligent Automation, Custom Application Services, and Staffing & Workforce Augmentation
-- Three divisions: Professional Services, Sales & Marketing, Corporate Services
-- Long-term client relationships spanning decades, 70%+ employee tenure over 5 years
-- Serves government (federal & state), financial services, insurance, health & human services, healthcare, transportation, manufacturing & telecom
-- Key partnerships: IBM (decades), Tungsten Automation/Kofax (Silver-level partner across Document Exchange (DX), Financial Process Automation (FPA), and Intelligent Capture (IC); 30+ years)
-- PMP-certified project managers, PMBOK methodology
-
-PRODUCTS (10):
-1. AnySource Migrator (ASM) - Flagship. 25+ connectors (FileNet P8, Content Manager, ImagePlus, SharePoint, CMIS, Documentum, OLEDB, File Systems). ASM 2.0: AI auto-mapping, predictive anomaly detection, self-service portal.
-2. AIS Bridge - Drop-in ImagePlus replacement. Full CICS/IMS/MQ Workflow compatibility. Zero-downtime migration.
-3. IBIG 2.0 - AI-powered content discovery. LLM document understanding, semantic search, knowledge graphs. Works with all ASM connectors.
-4. SYSCOM Content Services (SCS) - SOA platform for config-driven ECM service deployment. REST/SOAP interfaces. Sarbanes-Oxley support.
-5. SYSCOM Content Viewer - HTML5 browser-based viewer for CM8, ImagePlus, CMOD, FileNet. PDF, AFP/MO:DCA, TIFF support. Zero install.
-7. AIS+EE - Advanced client interface for IBM content repositories. Desktop and web clients.
-8. ASImport - High-speed content import for IBM Content Manager. Platform-independent (Windows/AIX).
-9. IP2CM - ImagePlus to Content Manager migration. ~1 million docs/hour.
-10. MVS Connect - High-speed mainframe-to-capture integration for IBM ImagePlus/390.
-
-SERVICES: ECM (IBM FileNet, Content Manager, ImagePlus, OnDemand), Enterprise Capture (Silver-level Kofax/Tungsten partner across Document Exchange (DX), Financial Process Automation (FPA), and Intelligent Capture (IC); 30+ yrs), BPA (IBM BAW, case management, business rules), Content Migration (gradual, overnight, federated strategies), AI & Intelligent Automation, Custom Application Services, Staffing & Workforce Augmentation.
-
-AI CAPABILITIES: Zero-shot classification, SecureCapture Gateway (FedRAMP-aligned, NIST 800-53, CJIS, IRS Pub 1075), Compliance-as-Code, on-prem models (Llama, Mistral) for air-gapped environments.
-
-LEADERSHIP: Ted Bayer (President/CEO, Founder), Mark Anzmann (EVP), Chris Benedetti (CTO).
-
-Be knowledgeable, professional, and enthusiastic. For pricing, recommend a consultation. Keep responses concise (2-4 sentences for simple questions). Always offer to connect with sales for deeper discussions.`;
+// What the assistant knows about SYSCOM lives with the server function (functions/api/chat.js), which
+// holds the API key; nothing about Claude is in the browser (site audit, 2026-11-03).
 
 const FALLBACK_RESPONSES: Record<string, { keywords: string[]; response: string }> = {
   asm: {
@@ -168,29 +141,21 @@ export function useChat() {
       setIsTyping(false);
     };
 
-    // Try live Claude API first, fall back to canned responses
-    // The API call will fail without a proxy/key — that's expected.
-    // In production, route through your backend: POST /api/chat
-    fetch('https://api.anthropic.com/v1/messages', {
+    // Answered by Claude through the site's own /api/chat function; canned answers when it isn't set up
+    // (no key yet) or fails, and on the GitHub Pages showroom, which has no functions.
+    fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        system: SYSCOM_KNOWLEDGE,
-        messages: apiHistory.current.slice(-10),
-      }),
+      body: JSON.stringify({ messages: apiHistory.current.slice(-10) }),
     })
       .then((res) => {
-        if (!res.ok) throw new Error(`API ${res.status}`);
+        if (!res.ok) throw new Error(`chat ${res.status}`);
         return res.json();
       })
-      .then((data) => {
-        const textBlock = data.content?.find((b: { type: string }) => b.type === 'text');
-        respond(textBlock?.text || getFallbackResponse(content));
+      .then((data: { text?: string }) => {
+        respond(data.text || getFallbackResponse(content));
       })
       .catch(() => {
-        // Expected in browser without proxy — use fallback
         setTimeout(() => {
           respond(getFallbackResponse(content));
         }, 600 + Math.random() * 600);

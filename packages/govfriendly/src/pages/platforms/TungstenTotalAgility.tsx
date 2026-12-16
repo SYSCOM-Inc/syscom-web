@@ -46,7 +46,7 @@ const content: PlatformContent = {
   seo: {
     title: 'Tungsten & Kofax TotalAgility Implementation | SYSCOM',
     description:
-      'Tungsten TotalAgility (also Kofax Total Agility) implementation, upgrades, and support from SYSCOM — 40+ years of automation expertise for government and financial services.',
+      'Tungsten TotalAgility (also Kofax Total Agility) implementation, upgrades, and support from SYSCOM for government and financial services.',
     jsonLd: JSON_LD,
   },
   eyebrow: 'Silver Tungsten Automation (Kofax) Partner',
