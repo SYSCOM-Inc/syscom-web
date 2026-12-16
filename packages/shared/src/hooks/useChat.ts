@@ -28,7 +28,7 @@ const FALLBACK_RESPONSES: Record<string, { keywords: string[]; response: string 
   security: {
     keywords: ['security', 'fedramp', 'nist', 'cjis', 'compliance', 'zero trust', 'secure'],
     response:
-      'Our **SecureCapture Gateway** is FedRAMP-aligned with zero-trust architecture, mutual TLS, and compliance packages for NIST 800-53, CJIS, and IRS Pub 1075. We also offer **Compliance-as-Code** — automated security artifact generation from deployment configurations.',
+      'We build for government environments to NIST 800-53, CJIS and IRS Pub 1075 requirements, including air-gapped deployments. We also offer **Compliance-as-Code** — automated security artifact generation from deployment configurations.',
   },
   ai: {
     keywords: ['ai', 'artificial intelligence', 'machine learning', 'llm', 'claude'],
@@ -73,7 +73,7 @@ const FALLBACK_RESPONSES: Record<string, { keywords: string[]; response: string 
   government: {
     keywords: ['government', 'federal', 'state', 'agency', 'public sector', 'gov'],
     response:
-      'We have deep government experience with compliance frameworks including NIST 800-53, CJIS, IRS Pub 1075, and HIPAA. Our SecureCapture Gateway is purpose-built for government environments, including air-gapped deployments.',
+      'We have deep government experience with NIST 800-53, CJIS, IRS Pub 1075 and HIPAA requirements.',
   },
   filenet: {
     keywords: ['filenet', 'content manager', 'ibm', 'p8'],

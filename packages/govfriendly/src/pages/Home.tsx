@@ -158,7 +158,7 @@ export default function Home() {
               </div>
               <div className="mt-6 pt-6 border-t border-warm-border">
                 <p className="text-xs font-heading font-bold uppercase tracking-wider text-teal mb-3">
-                  Compliance &amp; Frameworks
+                  Frameworks We Build To
                 </p>
                 <ul className="flex flex-wrap gap-2">
                   {['NIST 800-53', 'CJIS', 'IRS Pub 1075', 'HIPAA', 'SOX'].map((badge) => (
