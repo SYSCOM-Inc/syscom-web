@@ -6,6 +6,7 @@ import { company, services, products, verticals } from '@shared/data/company';
 import { platforms } from '../data/platforms';
 import { SyscomIcon } from '../lib/icons';
 import Seo from '../components/Seo';
+import MissionQuote from '../components/MissionQuote';
 
 const ORG_JSON_LD = {
   '@context': 'https://schema.org',
@@ -184,7 +185,7 @@ export default function Home() {
           <div className="mt-16 bg-warm-light border border-warm-border rounded-warm p-8">
             <p className="text-xs font-heading font-bold uppercase tracking-wider text-teal mb-2">Our Mission</p>
             <blockquote className="text-lg text-navy font-heading font-semibold italic leading-relaxed">
-              &ldquo;{company.mission}&rdquo;
+              <MissionQuote />
             </blockquote>
           </div>
         </div>

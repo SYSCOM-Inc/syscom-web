@@ -3,6 +3,7 @@ import { company, leadership, methodology, partnerships } from '@shared/data/com
 import { Handshake, MessageCircle, Target } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import Seo from '../components/Seo';
+import MissionQuote from '../components/MissionQuote';
 
 export default function About() {
   return (
@@ -40,7 +41,7 @@ export default function About() {
               <div className="mt-6 border-l-4 border-teal pl-6 py-3 bg-warm-light rounded-r-warm">
                 <p className="text-xs font-heading font-bold uppercase tracking-wider text-teal mb-1">Our Mission</p>
                 <blockquote className="text-lg text-navy font-heading font-semibold italic leading-relaxed">
-                  &ldquo;{company.mission}&rdquo;
+                  <MissionQuote />
                 </blockquote>
               </div>
               <div className="mt-4 border-l-4 border-gold pl-6 py-2 bg-warm-light rounded-r-warm">
@@ -272,7 +273,7 @@ export default function About() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-xs font-heading font-bold uppercase tracking-wider text-gold mb-3">Our Mission</p>
           <blockquote className="text-xl sm:text-2xl text-white font-heading font-semibold italic leading-relaxed">
-            &ldquo;{company.mission}&rdquo;
+            <MissionQuote stressClass="text-gold" />
           </blockquote>
         </div>
       </section>
