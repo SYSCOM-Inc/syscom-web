@@ -52,6 +52,12 @@ const PRODUCT_COLORS: Record<string, { badge: string; border: string }> = {
   'mvs-connect': { badge: 'bg-slate-50 text-slate-700', border: 'border-slate-200' },
 };
 
+// Industries with a page of their own (published 2026-12-22).
+const industryPages: Record<string, string> = {
+  Government: '/industries/government',
+  'Financial Services': '/industries/financial-services',
+};
+
 export default function Home() {
   const [quoteIndex, setQuoteIndex] = useState(0);
   const reduceMotion =
@@ -385,6 +391,14 @@ export default function Home() {
                 <p className="mt-3 text-sm text-slate leading-relaxed">
                   {vertical.description}
                 </p>
+                {industryPages[vertical.name] && (
+                  <Link
+                    to={industryPages[vertical.name]}
+                    className="mt-3 inline-flex items-center text-sm font-semibold text-teal hover:underline"
+                  >
+                    More on {vertical.name.toLowerCase()}
+                  </Link>
+                )}
               </div>
             ))}
           </div>

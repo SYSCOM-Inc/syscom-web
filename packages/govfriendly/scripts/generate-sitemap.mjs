@@ -37,6 +37,10 @@ const HINTS = {
   '/careers': { changefreq: 'monthly', priority: '0.6' },
 };
 
+// Draft pages (a visible draft box and noindex) stay out of the sitemap; list each one's route here while it is a
+// draft. None today: the seven service, industry and ImagePlus pages were published 2026-12-22.
+const DRAFT_ROUTES = new Set([]);
+
 const app = fs.readFileSync(appPath, 'utf8');
 
 // component name -> imported module path, e.g. Home -> ./pages/Home
@@ -54,6 +58,7 @@ const routes = [];
 for (const m of app.matchAll(/<Route\s+path=["']([^"']+)["'][^>]*element=\{<(\w+)/g)) {
   const [, routePath, component] = m;
   if (routePath === '*' || routePath.includes(':')) continue; // skip 404 + dynamic
+  if (DRAFT_ROUTES.has(routePath)) continue; // drafts are noindex
   routes.push({ routePath, component });
 }
 

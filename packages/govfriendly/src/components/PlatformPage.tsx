@@ -47,6 +47,11 @@ export interface PlatformContent {
     heading: string;
     body: string;
   };
+  /**
+   * Draft page waiting on content from a person (e.g. Mark's examples). Shows a visible box listing what is
+   * still needed and keeps the page out of search results. Remove it when the content is in.
+   */
+  draft?: { waitingOn: string; needed: string[] };
 }
 
 export default function PlatformPage({ content }: { content: PlatformContent }) {
@@ -57,7 +62,21 @@ export default function PlatformPage({ content }: { content: PlatformContent }) 
         description={content.seo.description}
         path={content.path}
         jsonLd={content.seo.jsonLd}
+        noindex={!!content.draft}
       />
+
+      {content.draft && (
+        <section className="bg-amber-50 border-y-2 border-amber-400 py-4" aria-label="Draft notice">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-amber-900">
+            <p className="font-semibold">Draft: waiting on {content.draft.waitingOn}. Not ready to publish.</p>
+            <ul className="mt-2 list-disc pl-5 space-y-1">
+              {content.draft.needed.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Hero */}
       <section className="bg-gradient-to-b from-warm-cream to-warm-bg py-16 sm:py-24" aria-label="Introduction">
@@ -136,29 +155,31 @@ export default function PlatformPage({ content }: { content: PlatformContent }) 
         </div>
       </section>
 
-      {/* Use cases */}
-      <section className="py-16 sm:py-20 bg-white" aria-labelledby="usecases-heading">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 id="usecases-heading" className="font-heading text-2xl sm:text-3xl font-bold text-navy text-center">
-            {content.useCases.heading}
-          </h2>
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto">
-            {content.useCases.items.map((item) => (
-              <div key={item.title} className="flex items-start gap-3 rounded-warm border border-warm-border p-5">
-                <span className="text-teal mt-0.5 shrink-0" aria-hidden="true">
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-                <div>
-                  <h3 className="font-heading font-semibold text-base text-navy">{item.title}</h3>
-                  <p className="mt-1 text-sm text-slate leading-relaxed">{item.description}</p>
+      {/* Use cases (left out until a page has an example) */}
+      {content.useCases.items.length > 0 && (
+        <section className="py-16 sm:py-20 bg-white" aria-labelledby="usecases-heading">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 id="usecases-heading" className="font-heading text-2xl sm:text-3xl font-bold text-navy text-center">
+              {content.useCases.heading}
+            </h2>
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto">
+              {content.useCases.items.map((item) => (
+                <div key={item.title} className="flex items-start gap-3 rounded-warm border border-warm-border p-5">
+                  <span className="text-teal mt-0.5 shrink-0" aria-hidden="true">
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 className="font-heading font-semibold text-base text-navy">{item.title}</h3>
+                    <p className="mt-1 text-sm text-slate leading-relaxed">{item.description}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Why SYSCOM */}
       <section className="py-16 sm:py-20 bg-warm-cream" aria-labelledby="why-heading">

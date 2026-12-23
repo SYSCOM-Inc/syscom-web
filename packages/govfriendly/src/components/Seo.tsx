@@ -25,6 +25,8 @@ interface SeoProps {
   image?: string;
   /** og:type — "website" (default) or e.g. "article". */
   type?: string;
+  /** Keep the page out of search results (draft pages waiting on content). */
+  noindex?: boolean;
 }
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
@@ -56,6 +58,7 @@ export default function Seo({
   jsonLd,
   image = DEFAULT_OG_IMAGE,
   type = 'website',
+  noindex = false,
 }: SeoProps) {
   // Stringify so an inline object literal prop doesn't re-fire the effect every render.
   const ld = jsonLd ? JSON.stringify(jsonLd) : null;
@@ -78,6 +81,8 @@ export default function Seo({
     upsertMeta('name', 'twitter:image', image);
     // Self-referencing canonical
     upsertLink('canonical', url);
+    if (noindex) upsertMeta('name', 'robots', 'noindex');
+    else document.head.querySelector('meta[name="robots"]')?.remove();
 
     document.getElementById(JSONLD_ID)?.remove();
     if (ld) {
@@ -91,7 +96,7 @@ export default function Seo({
     return () => {
       document.getElementById(JSONLD_ID)?.remove();
     };
-  }, [title, description, path, ld, image, type]);
+  }, [title, description, path, ld, image, type, noindex]);
 
   return null;
 }
