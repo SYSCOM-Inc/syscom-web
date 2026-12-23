@@ -155,34 +155,31 @@ export default function PlatformPage({ content }: { content: PlatformContent }) 
         </div>
       </section>
 
-      {/* Use cases */}
-      <section className="py-16 sm:py-20 bg-white" aria-labelledby="usecases-heading">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 id="usecases-heading" className="font-heading text-2xl sm:text-3xl font-bold text-navy text-center">
-            {content.useCases.heading}
-          </h2>
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto">
-            {content.useCases.items.length === 0 && (
-              <div className="sm:col-span-2 rounded-warm border-2 border-dashed border-amber-400 p-8 text-center text-sm text-amber-900">
-                Example to come{content.draft ? ` from ${content.draft.waitingOn}` : ''}: the kind of work, its size and the result (no client names).
-              </div>
-            )}
-            {content.useCases.items.map((item) => (
-              <div key={item.title} className="flex items-start gap-3 rounded-warm border border-warm-border p-5">
-                <span className="text-teal mt-0.5 shrink-0" aria-hidden="true">
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-                <div>
-                  <h3 className="font-heading font-semibold text-base text-navy">{item.title}</h3>
-                  <p className="mt-1 text-sm text-slate leading-relaxed">{item.description}</p>
+      {/* Use cases (left out until a page has an example) */}
+      {content.useCases.items.length > 0 && (
+        <section className="py-16 sm:py-20 bg-white" aria-labelledby="usecases-heading">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 id="usecases-heading" className="font-heading text-2xl sm:text-3xl font-bold text-navy text-center">
+              {content.useCases.heading}
+            </h2>
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto">
+              {content.useCases.items.map((item) => (
+                <div key={item.title} className="flex items-start gap-3 rounded-warm border border-warm-border p-5">
+                  <span className="text-teal mt-0.5 shrink-0" aria-hidden="true">
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 className="font-heading font-semibold text-base text-navy">{item.title}</h3>
+                    <p className="mt-1 text-sm text-slate leading-relaxed">{item.description}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Why SYSCOM */}
       <section className="py-16 sm:py-20 bg-warm-cream" aria-labelledby="why-heading">

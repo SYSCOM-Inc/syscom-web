@@ -1,7 +1,6 @@
 import PlatformPage, { type PlatformContent } from '../../components/PlatformPage';
 
-// DRAFT (website agent, 2026-12-05): text only from what syscom.com already says (Services page, company.ts
-// `managed-services`). Mark supplies the example and checks the wording; `draft` comes out after that.
+// Website agent, 2026-12-05; published on Chris's go-ahead 2026-12-22: text only from what syscom.com already says (Services page, company.ts `managed-services`).
 const content: PlatformContent = {
   path: '/services/managed-services',
   seo: {
@@ -49,14 +48,6 @@ const content: PlatformContent = {
   cta: {
     heading: 'Want someone else to run the day-to-day?',
     body: 'Tell us which platform and what volume, and we will talk through how a SYSCOM team would run it.',
-  },
-  draft: {
-    waitingOn: 'Mark',
-    needed: [
-      'Which platforms we run this way today, and a typical team size.',
-      'One example (no client names).',
-      'Do we offer remote monitoring or help-desk support separately from embedded teams?',
-    ],
   },
 };
 

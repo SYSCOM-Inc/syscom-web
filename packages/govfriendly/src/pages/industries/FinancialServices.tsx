@@ -1,7 +1,6 @@
 import PlatformPage, { type PlatformContent } from '../../components/PlatformPage';
 
-// DRAFT (website agent, 2026-12-05): text only from what syscom.com already says (home page Industries, company.ts
-// `verticals` and partners). Mark supplies the examples and checks the wording; `draft` comes out after that.
+// Website agent, 2026-12-05; published on Chris's go-ahead 2026-12-22: text only from what syscom.com already says (home page Industries, company.ts `verticals` and partners).
 const content: PlatformContent = {
   path: '/industries/financial-services',
   seo: {
@@ -51,13 +50,6 @@ const content: PlatformContent = {
   cta: {
     heading: 'Loans, accounts or claims piling up?',
     body: 'Tell us about your documents and workflows, and we will talk through what to automate first.',
-  },
-  draft: {
-    waitingOn: 'Mark',
-    needed: [
-      'One example each for banking and insurance, if we have them (no client names).',
-      'Should healthcare payers have their own page, or go here?',
-    ],
   },
 };
 

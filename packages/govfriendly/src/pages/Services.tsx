@@ -28,6 +28,15 @@ const SERVICES_JSON_LD = [
   },
 ];
 
+// The service's own page, linked under its section (published 2026-12-22).
+const servicePages: Record<string, { href: string; label: string }> = {
+  ecm: { href: '/platforms/ibm-imageplus', label: 'IBM ImagePlus support and migration' },
+  ai: { href: '/services/ai-document-processing', label: 'AI and intelligent document processing' },
+  staffing: { href: '/services/staffing', label: 'Staffing and workforce augmentation' },
+  'custom-apps': { href: '/services/custom-applications', label: 'Custom application development' },
+  'managed-services': { href: '/services/managed-services', label: 'Managed services' },
+};
+
 const serviceDetails: Record<
   string,
   { capabilities: string[]; detail: string; platform?: string; platformLink?: { href: string; label: string } }
@@ -189,6 +198,17 @@ export default function Services() {
                     <p className="mt-4 text-slate leading-relaxed">
                       {details.detail}
                     </p>
+                  )}
+                  {servicePages[service.id] && (
+                    <Link
+                      to={servicePages[service.id].href}
+                      className="mt-3 mr-6 inline-flex items-center text-sm font-semibold text-teal hover:underline"
+                    >
+                      {servicePages[service.id].label}
+                      <svg className="w-3.5 h-3.5 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </Link>
                   )}
                   {details?.platformLink && (
                     <Link

@@ -1,7 +1,6 @@
 import PlatformPage, { type PlatformContent } from '../../components/PlatformPage';
 
-// DRAFT (website agent, 2026-12-05): text only from what syscom.com already says (Services page, company.ts `ai`,
-// AnySource Migrator and IBIG). Mark supplies the example and checks the wording; `draft` comes out after that.
+// Website agent, 2026-12-05; published on Chris's go-ahead 2026-12-22: text only from what syscom.com already says (Services page, company.ts `ai`, AnySource Migrator and IBIG).
 const content: PlatformContent = {
   path: '/services/ai-document-processing',
   seo: {
@@ -52,14 +51,6 @@ const content: PlatformContent = {
   cta: {
     heading: 'Have documents that need reading, sorting or finding?',
     body: 'Tell us about your documents and where they live, and we will show you what AI can do with them.',
-  },
-  draft: {
-    waitingOn: 'Mark',
-    needed: [
-      'One example: the kind of documents, the volume and the result (no client names).',
-      'Is "IDP" the term our buyers search for?',
-      'Should Alpha-Z (mainframe AI) be named here?',
-    ],
   },
 };
 

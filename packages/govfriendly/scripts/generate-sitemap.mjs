@@ -37,17 +37,9 @@ const HINTS = {
   '/careers': { changefreq: 'monthly', priority: '0.6' },
 };
 
-// Draft pages waiting on Mark's content (they show a draft box and carry noindex). Keep them out of the sitemap;
-// take each one out of this list when its draft box comes out.
-const DRAFT_ROUTES = new Set([
-  '/services/ai-document-processing',
-  '/services/managed-services',
-  '/services/staffing',
-  '/services/custom-applications',
-  '/industries/government',
-  '/industries/financial-services',
-  '/platforms/ibm-imageplus',
-]);
+// Draft pages (a visible draft box and noindex) stay out of the sitemap; list each one's route here while it is a
+// draft. None today: the seven service, industry and ImagePlus pages were published 2026-12-22.
+const DRAFT_ROUTES = new Set([]);
 
 const app = fs.readFileSync(appPath, 'utf8');
 

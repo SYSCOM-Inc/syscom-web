@@ -1,8 +1,6 @@
 import PlatformPage, { type PlatformContent } from '../../components/PlatformPage';
 
-// DRAFT (website agent, 2026-12-05): text only from what syscom.com already says (home page Industries, company.ts
-// `verticals`). The compliance names are left out until Chris chooses a compliance-wording option. Mark supplies
-// the example and checks the wording; `draft` comes out after that.
+// Website agent, 2026-12-05; published on Chris's go-ahead 2026-12-22: text only from what syscom.com already says (home page Industries, company.ts `verticals`). Compliance names stay on the home page (Frameworks We Build To), not here.
 const content: PlatformContent = {
   path: '/industries/government',
   seo: {
@@ -51,14 +49,6 @@ const content: PlatformContent = {
   cta: {
     heading: 'Is your agency buried in paper or stuck on an old platform?',
     body: 'Tell us about your documents and systems, and we will talk through where to start.',
-  },
-  draft: {
-    waitingOn: 'Mark',
-    needed: [
-      'One example: the agency type and the result (no agency names).',
-      'Contract vehicles or registrations to name.',
-      'Compliance names (NIST 800-53, CJIS, IRS Pub 1075) are left out until Chris chooses a compliance-wording option.',
-    ],
   },
 };
 

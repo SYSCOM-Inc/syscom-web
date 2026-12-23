@@ -1,8 +1,6 @@
 import PlatformPage, { type PlatformContent } from '../../components/PlatformPage';
 
-// DRAFT (website agent, 2026-12-05): text only from what syscom.com already says (company.ts partners and the
-// AIS Bridge, IP2CM, MVS Connect and Content Viewer products). Mark supplies the numbers and example; `draft`
-// comes out after that.
+// Website agent, 2026-12-05; published on Chris's go-ahead 2026-12-22: text only from what syscom.com already says (company.ts partners and the AIS Bridge, IP2CM, MVS Connect and Content Viewer products).
 const content: PlatformContent = {
   path: '/platforms/ibm-imageplus',
   seo: {
@@ -60,13 +58,6 @@ const content: PlatformContent = {
   cta: {
     heading: 'Still running ImagePlus?',
     body: 'Whether you want to keep it running, modernize around it or move off it, tell us about your environment.',
-  },
-  draft: {
-    waitingOn: 'Mark',
-    needed: [
-      'How many ImagePlus sites we support today (a number, if it can be said).',
-      'One migration example (no client names).',
-    ],
   },
 };
 

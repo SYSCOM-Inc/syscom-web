@@ -1,7 +1,6 @@
 import PlatformPage, { type PlatformContent } from '../../components/PlatformPage';
 
-// DRAFT (website agent, 2026-12-05): text only from what syscom.com already says (Services page, company.ts
-// `staffing`). Mark supplies the example and checks the wording; `draft` comes out after that.
+// Website agent, 2026-12-05; published on Chris's go-ahead 2026-12-22: text only from what syscom.com already says (Services page, company.ts `staffing`).
 const content: PlatformContent = {
   path: '/services/staffing',
   seo: {
@@ -50,14 +49,6 @@ const content: PlatformContent = {
   cta: {
     heading: 'Need people who already know your platform?',
     body: 'Tell us the roles and how long you need them, and we will find the right people.',
-  },
-  draft: {
-    waitingOn: 'Mark',
-    needed: [
-      'Contract vehicles we can name, if any.',
-      'Clearance levels we can staff.',
-      'One example (no client names).',
-    ],
   },
 };
 

@@ -1,7 +1,6 @@
 import PlatformPage, { type PlatformContent } from '../../components/PlatformPage';
 
-// DRAFT (website agent, 2026-12-05): text only from what syscom.com already says (Services page, company.ts
-// `custom-apps`). Mark supplies the example and checks the wording; `draft` comes out after that.
+// Website agent, 2026-12-05; published on Chris's go-ahead 2026-12-22: text only from what syscom.com already says (Services page, company.ts `custom-apps`).
 const content: PlatformContent = {
   path: '/services/custom-applications',
   seo: {
@@ -51,10 +50,6 @@ const content: PlatformContent = {
   cta: {
     heading: 'Have a process no product fits?',
     body: 'Tell us how your organization works and what it needs, and we will talk through what to build.',
-  },
-  draft: {
-    waitingOn: 'Mark',
-    needed: ['Languages and platforms to name.', 'One example (no client names).'],
   },
 };
 
