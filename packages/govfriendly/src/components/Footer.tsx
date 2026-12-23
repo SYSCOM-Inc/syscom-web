@@ -130,6 +130,16 @@ export default function Footer() {
             <Link to="/contact" className="hover:text-white transition-colors">Contact</Link>
             <Link to="/privacy" className="hover:text-white transition-colors">Privacy</Link>
           </div>
+
+          {/* Staff link to the intranet (Chris, 2026-12-02: "a subtle link"). Kept apart from the public links, says
+              nothing about what's inside; the site sits behind Cloudflare Access (SYSCOM sign-in). nofollow: not for search. */}
+          <a
+            href="https://employeezone.syscom.com"
+            rel="nofollow noopener"
+            className="text-xs text-white/70 hover:text-white transition-colors"
+          >
+            Employee Zone
+          </a>
         </div>
       </div>
     </footer>
