@@ -17,6 +17,52 @@
   src: url('./fonts/source-sans-3-400-700.woff2') format('woff2');
 }
 
+/* Stand-ins while the fonts above load: Arial scaled to the same width and height, so text does not move when the
+   real font arrives (the About page scored 0.23 for layout shift; Google's limit is 0.1). Measured 2026-12-23. */
+@font-face {
+  font-family: 'DM Sans Fallback';
+  font-style: normal;
+  font-weight: 400 500;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 103.67%;
+  ascent-override: 95.5%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'DM Sans Fallback';
+  font-style: normal;
+  font-weight: 600 700;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  size-adjust: 100.48%;
+  ascent-override: 98.5%;
+  descent-override: 30.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Source Sans 3 Fallback';
+  font-style: normal;
+  font-weight: 400 500;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 92.67%;
+  ascent-override: 110.1%;
+  descent-override: 43.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Source Sans 3 Fallback';
+  font-style: normal;
+  font-weight: 600 700;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  size-adjust: 88.89%;
+  ascent-override: 114.8%;
+  descent-override: 45.0%;
+  line-gap-override: 0%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

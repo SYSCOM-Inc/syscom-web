@@ -3,10 +3,10 @@
 // and the accent colors shared with the all-products page.
 
 export const PRODUCT_ACCENTS: Record<string, { accent: string; badgeClass: string; label: string }> = {
-  asm: { accent: 'teal', badgeClass: 'bg-teal/10 text-teal', label: 'Flagship' },
-  'ais-bridge': { accent: 'terracotta', badgeClass: 'bg-terracotta/10 text-terracotta', label: 'Modernization' },
+  asm: { accent: 'teal', badgeClass: 'bg-teal/10 text-navy', label: 'Flagship' },
+  'ais-bridge': { accent: 'terracotta', badgeClass: 'bg-terracotta/10 text-navy', label: 'Modernization' },
   ibig: { accent: 'navy', badgeClass: 'bg-navy/10 text-navy', label: 'Next Gen' },
-  'content-services': { accent: 'sage', badgeClass: 'bg-sage/10 text-sage', label: 'Platform' },
+  'content-services': { accent: 'sage', badgeClass: 'bg-sage/10 text-navy', label: 'Platform' },
   'content-viewer': { accent: 'cyan', badgeClass: 'bg-cyan-50 text-cyan-700', label: 'Viewer' },
   'ais-ee': { accent: 'violet', badgeClass: 'bg-violet-50 text-violet-700', label: 'Client' },
   asimport: { accent: 'emerald', badgeClass: 'bg-emerald-50 text-emerald-700', label: 'Utility' },

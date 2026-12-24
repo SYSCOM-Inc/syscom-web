@@ -26,8 +26,8 @@ export default {
         muted: '#606D7F',
       },
       fontFamily: {
-        heading: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
-        body: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        heading: ['"Source Sans 3"', '"Source Sans 3 Fallback"', 'system-ui', 'sans-serif'],
+        body: ['"DM Sans"', '"DM Sans Fallback"', 'system-ui', 'sans-serif'],
       },
       animation: {
         'fade-up': 'fadeUp 0.6s ease-out',
