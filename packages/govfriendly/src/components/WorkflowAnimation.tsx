@@ -40,12 +40,14 @@ export default function WorkflowAnimation({ steps, accentColor = 'teal' }: Workf
     return () => clearInterval(interval);
   }, [steps.length]);
 
-  const colorMap: Record<string, { activeBorder: string; activeBg: string; activeText: string }> = {
-    teal: { activeBorder: 'border-teal', activeBg: 'bg-teal/10', activeText: 'text-teal' },
-    terracotta: { activeBorder: 'border-terracotta', activeBg: 'bg-terracotta/10', activeText: 'text-terracotta' },
-    navy: { activeBorder: 'border-navy', activeBg: 'bg-navy/10', activeText: 'text-navy' },
-    sage: { activeBorder: 'border-sage', activeBg: 'bg-sage/10', activeText: 'text-sage' },
-    gold: { activeBorder: 'border-gold', activeBg: 'bg-gold/10', activeText: 'text-gold' },
+  // The accent shows in the border and tint; the active label is navy, because the accents as small text on their own
+  // tint fall short of WCAG AA (gold was 2.0:1, the others about 4.1:1; 4.5:1 is needed).
+  const colorMap: Record<string, { activeBorder: string; activeBg: string }> = {
+    teal: { activeBorder: 'border-teal', activeBg: 'bg-teal/10' },
+    terracotta: { activeBorder: 'border-terracotta', activeBg: 'bg-terracotta/10' },
+    navy: { activeBorder: 'border-navy', activeBg: 'bg-navy/10' },
+    sage: { activeBorder: 'border-sage', activeBg: 'bg-sage/10' },
+    gold: { activeBorder: 'border-gold', activeBg: 'bg-gold/10' },
   };
 
   const colors = colorMap[accentColor] || colorMap.teal;
@@ -75,7 +77,7 @@ export default function WorkflowAnimation({ steps, accentColor = 'teal' }: Workf
               </span>
               <span
                 className={`text-xs font-medium mt-1 font-heading ${
-                  isActive ? colors.activeText : 'text-muted'
+                  isActive ? 'text-navy' : 'text-muted'
                 }`}
               >
                 {step.label}
